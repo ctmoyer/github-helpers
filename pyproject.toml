@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "github-helpers"
+version = "0.1.0"
+description = "Pythonic helper SDK for the GitHub API (permissions, pagination, friendly models)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Chris Moyer" }
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Developers",
+  "Topic :: Software Development :: Libraries",
+  "Topic :: Software Development :: Version Control :: Git"
+]
+keywords = ["github", "sdk", "api", "pagination", "permissions"]
+dependencies = [
+  "requests>=2.31.0",
+  "python-dotenv>=1.0.0",
+  "pyjwt[crypto]>=2.8.0",
+]
+
+[project.optional-dependencies]
+crypto = ["cryptography>=41.0.0"]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/github-helpers"
+Repository = "https://github.com/yourusername/github-helpers"
+Issues = "https://github.com/yourusername/github-helpers/issues"
