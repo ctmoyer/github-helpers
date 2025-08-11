@@ -196,4 +196,4 @@ class GitHubAppAuthenticator:
     def get_authenticated_client(self, installation_id: str | None = None) -> "GitHubClient":
         from .client import GitHubClient
         token = self.get_installation_token(installation_id)
-        return GitHubClient(token=token, base_url=self.base_url)
+        return GitHubClient(token=token, base_url=self.base_url, authenticator=self)

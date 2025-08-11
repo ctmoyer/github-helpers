@@ -18,9 +18,25 @@ if __name__ == "__main__":
     issues_api = IssuesAPI(client)
 
     # Use repo from environment (falls back to sample repo if unset just for demo)
-    owner = os.getenv("GITHUB_REPO_OWNER", "octocat")
+    owner = auth.repo_owner
+    # owner = os.getenv("GITHUB_REPO_OWNER", "octocat")
     repo = os.getenv("GITHUB_REPO_NAME", "Hello-World")
 
     for issue in issues_api.iter_repo_issues(owner, repo, state="open"):
-        print(f"#{issue.number} {issue.title} -> labels: {', '.join(issue.labels) or '(none)'}")
+        print(f"# Issue {issue.number}: {issue.title}")
+        print(f"Labels: {', '.join(issue.labels) or '(none)'}")
+
+        # Fetch and print comment histories
+        context = issues_api.get_issue_context(issue.number, owner, repo, include_content=True)
+        print("Comments and Events:")
+        for event in context:
+            if event.type == "comment":
+                print(f"  - Comment by {event.actor_login} at {event.created_at}: {event.text}")
+            elif event.type == "mention":
+                print(f"  - Mention of #{event.referenced_number} by {event.actor_login} at {event.created_at}")
+            elif event.type == "cross_reference":
+                print(f"  - Cross-reference from {event.source_html_url} at {event.created_at}")
+            elif event.type == "pull_request":
+                print(f"  - Pull request reference: {event.source_html_url} at {event.created_at}")
+        print("\n")
 
