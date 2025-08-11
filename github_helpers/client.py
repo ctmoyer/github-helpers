@@ -1,18 +1,13 @@
 """Core lightweight GitHub client wrapper.
 
-Placeholder for future implementation providing:
-- Auth handling (token, app, etc.)
-- Pagination helpers returning iterables / generators
-- Convenience methods for common permission checks
-
-Design goals:
-- Minimal dependencies (consider httpx optional)
-- Clear type hints for models
+Provides only the low-level HTTP + pagination utilities. Higher level
+resource helpers (Issues, etc.) live in sibling modules and accept an
+instance of this client.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Iterable, Iterator, Any, Optional
+from typing import Iterator, Any, Optional, Union
 import requests
 
 
@@ -32,12 +27,14 @@ class GitHubClient:
             })
         return self.session
 
-    def get(self, path: str, **params: Any) -> dict[str, Any]:
+    def get(self, path: str, **params: Any) -> Union[dict[str, Any], list[dict[str, Any]]]:
+        """Perform a GET request returning decoded JSON (dict or list)."""
         resp = self._get_session().get(f"{self.base_url}{path}", params=params)
         resp.raise_for_status()
         return resp.json()
 
     def iter_paginated(self, path: str, per_page: int = 100, **params: Any) -> Iterator[dict[str, Any]]:
+        """Generic pagination helper yielding raw JSON items (list endpoints)."""
         page = 1
         while True:
             data = self.get(path, per_page=per_page, page=page, **params)

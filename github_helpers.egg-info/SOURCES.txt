@@ -3,6 +3,7 @@ pyproject.toml
 github_helpers/__init__.py
 github_helpers/app_auth.py
 github_helpers/client.py
+github_helpers/issues.py
 github_helpers.egg-info/PKG-INFO
 github_helpers.egg-info/SOURCES.txt
 github_helpers.egg-info/dependency_links.txt

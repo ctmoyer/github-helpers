@@ -84,3 +84,11 @@ client = auth.get_authenticated_client()  # uses default installation id if set
 for repo in client.iter_paginated("/installation/repositories"):
     print(repo["full_name"])
 ```
+
+### Auto-resolving Installation ID
+If you do not supply an installation id, set these in `.env` so the library can discover it via the repository:
+```
+GITHUB_REPO_OWNER=your-org
+GITHUB_REPO_NAME=your-repo
+```
+The authenticator will call `/repos/{owner}/{repo}/installation` using the App JWT to find the installation id.
