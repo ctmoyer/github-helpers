@@ -5,13 +5,13 @@ Pythonic helper SDK for the GitHub API: permissions, pagination, and friendly mo
 ## Installation
 
 ```bash
-pip install github-helpers
+uv add git+https://github.com/yourusername/github-helpers.git
 ```
 
-Or directly from the repository (example):
-
+### Update version
 ```bash
-pip install git+https://github.com/yourusername/github-helpers.git
+uv lock --upgrade-package github-helpers
+uv sync
 ```
 
 ## Quick Start
